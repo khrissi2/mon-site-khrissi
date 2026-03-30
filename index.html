@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lahbib KHRISSI — Docteur en Informatique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1b2d42;
+    --navy-light: #243447;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --text-main: #1a1a2e;
+    --text-muted: #5a6478;
+    --text-light: #8a94a6;
+    --border: #e2d9cc;
+    --border-strong: #c9a84c40;
+    --shadow: 0 4px 24px rgba(13,27,42,0.10);
+    --shadow-lg: 0 12px 48px rgba(13,27,42,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text-main);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,42,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 0; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0 18px; height: 64px;
+    display: flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 80px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(27,45,66,0.8) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 3rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 4rem; align-items: center;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 400; font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+  .hero-desc {
+    font-size: 1rem; font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px; line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+  .hero-tag {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 5px 14px;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: rgba(255,255,255,0.7);
+    border-radius: 2px;
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 12px 28px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    padding: 12px 28px;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-stats {
+    display: flex; flex-direction: column; gap: 28px;
+    padding: 2.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    min-width: 200px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700;
+    color: var(--gold-light); line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+  .stat-divider { height: 1px; background: rgba(201,168,76,0.15); }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 90px 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+
+  .section-header { margin-bottom: 3.5rem; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 0.8rem;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 600;
+    color: var(--navy); line-height: 1.2;
+  }
+  .section-line {
+    width: 48px; height: 2px;
+    background: var(--gold);
+    margin-top: 1rem;
+  }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p {
+    font-size: 1.05rem; color: var(--text-muted);
+    line-height: 1.9; margin-bottom: 1.2rem;
+  }
+  .about-contact { margin-top: 2rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .contact-icon {
+    width: 32px; height: 32px;
+    background: var(--gold-pale); border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .contact-label { color: var(--text-light); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .contact-value { color: var(--text-main); font-weight: 500; }
+  .formation-list { display: flex; flex-direction: column; gap: 0; }
+  .formation-item {
+    display: flex; gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .formation-item:last-child { border-bottom: none; }
+  .formation-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    color: var(--gold);
+    min-width: 55px; padding-top: 3px;
+  }
+  .formation-degree {
+    font-weight: 600; font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .formation-spec { font-size: 13px; color: var(--text-muted); }
+  .formation-school {
+    font-size: 12px; color: var(--text-light);
+    font-style: italic; margin-top: 2px;
+  }
+
+  /* ===== ENSEIGNEMENTS ===== */
+  #enseignements { background: var(--cream); }
+  .teach-tabs {
+    display: flex; gap: 0; border-bottom: 2px solid var(--border);
+    margin-bottom: 2.5rem; overflow-x: auto;
+  }
+  .teach-tab {
+    padding: 12px 24px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--text-muted);
+    background: none; border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px; cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .teach-tab.active { color: var(--navy); border-bottom-color: var(--gold); }
+  .teach-tab:hover { color: var(--navy); }
+  .teach-panel { display: none; }
+  .teach-panel.active { display: block; }
+  .module-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .module-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 22px;
+    position: relative; overflow: hidden;
+    transition: all 0.25s;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+  .module-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .module-level {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .module-name {
+    font-size: 15px; font-weight: 600;
+    color: var(--navy); line-height: 1.4; margin-bottom: 8px;
+  }
+  .module-types { display: flex; gap: 6px; flex-wrap: wrap; }
+  .module-type {
+    font-size: 11px; padding: 2px 10px;
+    background: var(--cream); color: var(--text-muted);
+    border-radius: 2px; border: 1px solid var(--border);
+  }
+
+  /* ===== PUBLICATIONS ===== */
+  #publications { background: var(--white); }
+  .pub-filters { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; }
+  .pub-filter {
+    padding: 6px 16px; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid var(--border); background: none;
+    color: var(--text-muted); border-radius: 2px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pub-filter.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .pub-filter:hover { border-color: var(--navy); color: var(--navy); }
+  .pub-list { display: flex; flex-direction: column; gap: 0; }
+  .pub-item {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 20px; align-items: start;
+  }
+  .pub-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--gold);
+    min-width: 28px; padding-top: 3px;
+    font-weight: 500;
+  }
+  .pub-title {
+    font-size: 15px; font-weight: 600;
+    color: var(--navy); line-height: 1.4; margin-bottom: 6px;
+  }
+  .pub-authors { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+  .pub-venue {
+    font-size: 13px; font-style: italic;
+    color: var(--text-light); margin-bottom: 8px;
+  }
+  .pub-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pub-badge {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 2px;
+  }
+  .badge-journal { background: #e8f4fd; color: #1a6fa8; }
+  .badge-conf { background: #e8f5ec; color: #1a7a3a; }
+  .badge-chapter { background: #fdf3e8; color: #a05a1a; }
+  .badge-scopus { background: var(--gold-pale); color: #7a5a10; }
+
+  /* ===== RECHERCHE ===== */
+  #recherche { background: var(--navy); }
+  #recherche .section-title { color: var(--white); }
+  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .research-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px; padding: 28px;
+    transition: all 0.25s;
+  }
+  .research-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(201,168,76,0.35);
+  }
+  .research-icon {
+    width: 44px; height: 44px;
+    background: rgba(201,168,76,0.12);
+    border-radius: 4px; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+  .research-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--white); margin-bottom: 10px;
+  }
+  .research-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+  .profiles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 3rem; }
+  .profile-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .profile-link:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.4);
+  }
+  .profile-link span {
+    font-size: 13px; font-weight: 500;
+    color: rgba(255,255,255,0.7);
+  }
+  .profile-link strong {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.05em; color: var(--gold-light);
+    display: block;
+  }
+
+  /* ===== CONFERENCES ===== */
+  #conferences { background: var(--cream); }
+  .conf-timeline { display: flex; flex-direction: column; gap: 0; }
+  .conf-item {
+    display: grid; grid-template-columns: 100px 1fr;
+    gap: 24px; padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .conf-year-badge {
+    background: var(--navy);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    padding: 6px 12px; border-radius: 2px;
+    text-align: center; margin-top: 4px;
+    display: inline-block;
+  }
+  .conf-title {
+    font-size: 15px; font-weight: 600;
+    color: var(--navy); line-height: 1.4; margin-bottom: 4px;
+  }
+  .conf-event { font-size: 13px; font-style: italic; color: var(--text-muted); }
+  .conf-location { font-size: 12px; color: var(--text-light); margin-top: 3px; }
+
+  /* ===== COMPETENCES ===== */
+  #competences { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+  .skill-group h3 {
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-item {
+    font-size: 14px; color: var(--text-muted);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .skill-item::before {
+    content: '';
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    padding: 3rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.04em;
+  }
+  footer .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--gold-light); margin-bottom: 8px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: row; }
+    .about-grid, .research-grid, .skills-grid { grid-template-columns: 1fr; }
+    .conf-item { grid-template-columns: 1fr; gap: 8px; }
+    h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">L. KHRISSI</div>
+  <div class="nav-links">
+    <a href="#about" class="active">Profil</a>
+    <a href="#enseignements">Enseignements</a>
+    <a href="#publications">Publications</a>
+    <a href="#recherche">Recherche</a>
+    <a href="#conferences">Conférences</a>
+    <a href="#competences">Compétences</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">Maître de Conférences · Informatique</div>
+      <h1>Lahbib<br>KHRISSI</h1>
+      <div class="hero-subtitle">Docteur en Informatique</div>
+      <p class="hero-desc">
+        Chercheur spécialisé en apprentissage automatique, segmentation d'image et optimisation par métaheuristiques. Docteur de la Faculté des Sciences Dhar El Mahraz, Université Sidi Mohamed Ben Abdellah — Fès.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Machine Learning</span>
+        <span class="hero-tag">Image Segmentation</span>
+        <span class="hero-tag">Metaheuristics</span>
+        <span class="hero-tag">Big Data</span>
+        <span class="hero-tag">Data Mining</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#publications" class="btn-primary">Voir mes publications →</a>
+        <a href="mailto:lahbib.khrissi@usmba.ac.ma" class="btn-outline">✉ Contact</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Journaux</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Chapitres</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Conférences</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">18+</div>
+        <div class="stat-label">Ans d'exp.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-header">
+          <div class="section-eyebrow">Biographie</div>
+          <h2 class="section-title">Profil Académique</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="about-text">
+          <p>
+            Docteur en Informatique (Mars 2023, mention Très honorable avec Félicitation du Jury), spécialisé dans les nouvelles approches de segmentation et classification des données à base des algorithmes d'apprentissage automatique.
+          </p>
+          <p>
+            Professeur d'informatique au Cycle Secondaire Qualifiant depuis 2006, et enseignant vacataire dans plusieurs établissements d'enseignement supérieur (ENSF, ENSAF, Euromed). Formateur certifié à l'OFPPT (2012–2025).
+          </p>
+        </div>
+        <div class="about-contact">
+          <div class="contact-item">
+            <div class="contact-icon">✉</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">lahbib.khrissi@usmba.ac.ma</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+              <div class="contact-label">Téléphone</div>
+              <div class="contact-value">(+212) 661 892 426</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Adresse</div>
+              <div class="contact-value">N° 46 Lot. Mabrouka, Av. Med VI — Fès, Maroc</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🏛</div>
+            <div>
+              <div class="contact-label">Établissement</div>
+              <div class="contact-value">USMBA — Fès (Lycée Iben Arabi)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-header">
+          <div class="section-eyebrow">Parcours</div>
+          <h2 class="section-title">Formation & Diplômes</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="formation-list">
+          <div class="formation-item fade-in">
+            <div class="formation-year">2023</div>
+            <div>
+              <div class="formation-degree">Doctorat en Informatique</div>
+              <div class="formation-spec">Mention : Très honorable avec Félicitation du Jury</div>
+              <div class="formation-school">Faculté des Sciences Dhar El Mahraz — Fès</div>
+            </div>
+          </div>
+          <div class="formation-item fade-in">
+            <div class="formation-year">2007</div>
+            <div>
+              <div class="formation-degree">DESS — Ingénierie Informatique et Réseaux</div>
+              <div class="formation-spec">Diplôme d'Études Supérieures Spécialisées</div>
+              <div class="formation-school">École Supérieure de Technologie — Fès</div>
+            </div>
+          </div>
+          <div class="formation-item fade-in">
+            <div class="formation-year">2006</div>
+            <div>
+              <div class="formation-degree">Diplôme d'Aptitude Pédagogique</div>
+              <div class="formation-spec">Spécialité : Informatique</div>
+              <div class="formation-school">École Normale Supérieure — Fès</div>
+            </div>
+          </div>
+          <div class="formation-item fade-in">
+            <div class="formation-year">2004</div>
+            <div>
+              <div class="formation-degree">Licence Appliquée</div>
+              <div class="formation-spec">Informatique · Électronique · Automatique</div>
+              <div class="formation-school">Faculté des Sciences Dhar El Mahraz — Fès</div>
+            </div>
+          </div>
+          <div class="formation-item fade-in">
+            <div class="formation-year">2000</div>
+            <div>
+              <div class="formation-degree">Baccalauréat Sciences Expérimentales</div>
+              <div class="formation-school">Lycée Bensouda — Fès</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENSEIGNEMENTS -->
+<section id="enseignements">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Activité pédagogique</div>
+      <h2 class="section-title">Modules d'Enseignement</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="teach-tabs">
+      <button class="teach-tab active" onclick="showPanel('lycee', this)">Lycée Iben Arabi</button>
+      <button class="teach-tab" onclick="showPanel('ensf', this)">ENSF — Licence Éducation</button>
+      <button class="teach-tab" onclick="showPanel('ensaf', this)">ENSAF — Génie Mécanique</button>
+      <button class="teach-tab" onclick="showPanel('euromed', this)">Euromed — Santé</button>
+      <button class="teach-tab" onclick="showPanel('ofppt', this)">OFPPT</button>
+    </div>
+
+    <div id="lycee" class="teach-panel active">
+      <div class="module-grid">
+        <div class="module-card fade-in">
+          <div class="module-level">Cycle Secondaire Qualifiant · Depuis 2006</div>
+          <div class="module-name">Généralités sur les systèmes informatiques</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">Pôle Scientifique</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">Cycle Secondaire Qualifiant</div>
+          <div class="module-name">Les Logiciels</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">Pôle Professionnel</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">Cycle Secondaire Qualifiant</div>
+          <div class="module-name">Algorithmique et Programmation</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TD</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">Cycle Secondaire Qualifiant</div>
+          <div class="module-name">Réseaux Informatiques et Internet</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">Pôle Littéraire</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ensf" class="teach-panel">
+      <div class="module-grid">
+        <div class="module-card fade-in">
+          <div class="module-level">Licence Éducation — S1 · 25h</div>
+          <div class="module-name">Méthodologie de Travail Universitaire</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TD</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">Licence Éducation — S1 · 25h</div>
+          <div class="module-name">Digital Skills (Environnement & Suite Office)</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TD</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">Licence Éducation — S2 · 25h</div>
+          <div class="module-name">Digital Skills en Éducation (Scratch, TICE, Éthique)</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TD</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">Licence Éducation — S1 · 50h</div>
+          <div class="module-name">TICE 1</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">Licence Éducation — S2 · 50h</div>
+          <div class="module-name">TICE 2</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ensaf" class="teach-panel">
+      <div class="module-grid">
+        <div class="module-card fade-in">
+          <div class="module-level">Cycle Ingénieur · GMSA · 2023-2024</div>
+          <div class="module-name">Base de Données et SGBD</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="euromed" class="teach-panel">
+      <div class="module-grid">
+        <div class="module-card fade-in">
+          <div class="module-level">Licence · Infirmier & Anesthésie · 2024</div>
+          <div class="module-name">Culture Digitale</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TD</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ofppt" class="teach-panel">
+      <div class="module-grid">
+        <div class="module-card fade-in">
+          <div class="module-level">TS Développement Digital · 2022-2025</div>
+          <div class="module-name">Programmation Orientée Objet avec Python</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">TS Développement Digital</div>
+          <div class="module-name">Gestion des données — Base de données avancées</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">TS Développement Digital</div>
+          <div class="module-name">Programmation JavaScript</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">TS Développement Digital</div>
+          <div class="module-name">Création de sites web statiques (HTML & CSS)</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">TS Développement Digital</div>
+          <div class="module-name">Création de sites web dynamiques (PHP & MySQL)</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">TS Réseaux · 2012-2019</div>
+          <div class="module-name">Sécurité des Systèmes d'Information</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+        <div class="module-card fade-in">
+          <div class="module-level">TS Réseaux</div>
+          <div class="module-name">Administration Réseau Linux & Windows</div>
+          <div class="module-types"><span class="module-type">Cours</span><span class="module-type">TP</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Productions Scientifiques</div>
+      <h2 class="section-title">Publications</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="pub-filters">
+      <button class="pub-filter active" onclick="filterPubs('all', this)">Toutes (16)</button>
+      <button class="pub-filter" onclick="filterPubs('journal', this)">Journaux (8)</button>
+      <button class="pub-filter" onclick="filterPubs('conf', this)">Conférences (5)</button>
+      <button class="pub-filter" onclick="filterPubs('chapter', this)">Chapitres (3)</button>
+    </div>
+
+    <div class="pub-list" id="pub-list">
+
+      <!-- JOURNAUX -->
+      <div class="pub-item fade-in" data-type="journal">
+        <div class="pub-num">[J8]</div>
+        <div>
+          <div class="pub-title">Sinh-Cosh Optimization-Based Efficient Clustering for Big Data Applications</div>
+          <div class="pub-authors">L. Khrissi, N. El Akkad, H. Satori, K. Satori, S. Aldosary, W. El-Shafai</div>
+          <div class="pub-venue">IEEE Access, vol. 12, pp. 193676–193692, 2024</div>
+          <div class="pub-badges"><span class="pub-badge badge-journal">Journal</span><span class="pub-badge badge-scopus">Scopus · WoS</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="journal">
+        <div class="pub-num">[J7]</div>
+        <div>
+          <div class="pub-title">A Feature Selection Approach Based on Archimedes' Optimization Algorithm for Optimal Data Classification</div>
+          <div class="pub-authors">L. Khrissi, N. El Akkad, H. Satori, K. Satori</div>
+          <div class="pub-venue">International Journal of Interactive Multimedia and Artificial Intelligence, 9(1), pp. 28–38, 2024</div>
+          <div class="pub-badges"><span class="pub-badge badge-journal">Journal</span><span class="pub-badge badge-scopus">Scopus · WoS</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="journal">
+        <div class="pub-num">[J6]</div>
+        <div>
+          <div class="pub-title">An efficient 32-bit color image encryption technique using multiple chaotic maps and advanced ciphers</div>
+          <div class="pub-authors">Es-sabry M., El Akkad N., Khrissi L., Satori K., El-Shafai W., Altameem T., Rathore R.S.</div>
+          <div class="pub-venue">Egyptian Informatics Journal (Elsevier), 25, 100449, 2024</div>
+          <div class="pub-badges"><span class="pub-badge badge-journal">Journal</span><span class="pub-badge badge-scopus">Elsevier</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="journal">
+        <div class="pub-num">[J5]</div>
+        <div>
+          <div class="pub-title">A robust and consistent stack generalized ensemble-learning framework for image segmentation</div>
+          <div class="pub-authors">Faska Z., Khrissi L., Haddouch K., El Akkad N.</div>
+          <div class="pub-venue">Journal of Engineering and Applied Science (Springer), 70, 74, 2023</div>
+          <div class="pub-badges"><span class="pub-badge badge-journal">Journal</span><span class="pub-badge badge-scopus">Springer</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="journal">
+        <div class="pub-num">[J4]</div>
+        <div>
+          <div class="pub-title">A Performant Clustering Approach Based on An Improved Sine Cosine Algorithm</div>
+          <div class="pub-authors">L. Khrissi, N. El Akkad, H. Satori, K. Satori</div>
+          <div class="pub-venue">International Journal of Computing, 21(2), 159–168, 2022</div>
+          <div class="pub-badges"><span class="pub-badge badge-journal">Journal</span><span class="pub-badge badge-scopus">Scopus</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="journal">
+        <div class="pub-num">[J3]</div>
+        <div>
+          <div class="pub-title">Coherent approach-based fine-tuning of segment anything model plus watershed algorithm for instance segmentation of mitochondria in electron microscopy images</div>
+          <div class="pub-authors">Faska Z., Khrissi L., Mountasser I., Haddouch K., Akkad N.E., Alshathri S., El-Shafai W.</div>
+          <div class="pub-venue">IEEE Access, vol. 13, pp. 98088–98105, 2025</div>
+          <div class="pub-badges"><span class="pub-badge badge-journal">Journal</span><span class="pub-badge badge-scopus">Scopus · WoS</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="journal">
+        <div class="pub-num">[J2]</div>
+        <div>
+          <div class="pub-title">An Efficient Image Clustering Technique based on Fuzzy C-means and Cuckoo Search Algorithm</div>
+          <div class="pub-authors">L. Khrissi, H. Satori, K. Satori, N. El Akkad</div>
+          <div class="pub-venue">International Journal of Advanced Computer Science and Applications, 12(6), pp. 423–432, 2021</div>
+          <div class="pub-badges"><span class="pub-badge badge-journal">Journal</span><span class="pub-badge badge-scopus">Scopus</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="journal">
+        <div class="pub-num">[J1]</div>
+        <div>
+          <div class="pub-title">Clustering method and sine cosine algorithm for image segmentation</div>
+          <div class="pub-authors">L. Khrissi, N. El Akkad, H. Satori, K. Satori</div>
+          <div class="pub-venue">Evolutionary Intelligence (Springer), vol. 15, no. 1, pp. 1–14, 2021</div>
+          <div class="pub-badges"><span class="pub-badge badge-journal">Journal</span><span class="pub-badge badge-scopus">Springer · Scopus</span></div>
+        </div>
+      </div>
+
+      <!-- CHAPITRES -->
+      <div class="pub-item fade-in" data-type="chapter">
+        <div class="pub-num">[C3]</div>
+        <div>
+          <div class="pub-title">Random Forest for Semantic Segmentation Using Pre-Trained CNN (VGG16) Features</div>
+          <div class="pub-authors">Faska Z., Khrissi L., Haddouch K., EL Akkad N.</div>
+          <div class="pub-venue">ICDTA 2023 — Lecture Notes in Networks and Systems, vol. 669, Springer, Fès, Maroc</div>
+          <div class="pub-badges"><span class="pub-badge badge-chapter">Chapitre d'ouvrage</span><span class="pub-badge badge-scopus">Springer</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="chapter">
+        <div class="pub-num">[C2]</div>
+        <div>
+          <div class="pub-title">A Powerful and Efficient Method of Image Segmentation Based on Random Forest Algorithm</div>
+          <div class="pub-authors">Faska Z., Khrissi L., Haddouch K., EL Akkad N.</div>
+          <div class="pub-venue">ICDTA 2021 — Springer International Publishing, Fès, Maroc, pp. 893–903</div>
+          <div class="pub-badges"><span class="pub-badge badge-chapter">Chapitre d'ouvrage</span><span class="pub-badge badge-scopus">Springer</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="chapter">
+        <div class="pub-num">[C1]</div>
+        <div>
+          <div class="pub-title">Image Segmentation Based on K-means and Genetic Algorithms</div>
+          <div class="pub-authors">L. Khrissi, N. El Akkad, H. Satori, K. Satori</div>
+          <div class="pub-venue">Advances in Intelligent Systems and Computing, Springer, vol. 1076, pp. 489–497, 2020</div>
+          <div class="pub-badges"><span class="pub-badge badge-chapter">Chapitre d'ouvrage</span><span class="pub-badge badge-scopus">Springer</span></div>
+        </div>
+      </div>
+
+      <!-- CONFERENCES -->
+      <div class="pub-item fade-in" data-type="conf">
+        <div class="pub-num">[P5]</div>
+        <div>
+          <div class="pub-title">Image Clustering Approach based on Artificial Bee Colony and enhanced K-means algorithm</div>
+          <div class="pub-authors">O.E. Haouari, L. Khrissi, I. Mountasser, N.E. Akkad</div>
+          <div class="pub-venue">ESAI 2024 — 3rd Int. Conference on Embedded Systems and Artificial Intelligence, Fès</div>
+          <div class="pub-badges"><span class="pub-badge badge-conf">Conférence</span><span class="pub-badge badge-scopus">IEEE</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="conf">
+        <div class="pub-num">[P4]</div>
+        <div>
+          <div class="pub-title">Seg_UResNet: A Deep Hybrid CNN of Road Scenes for Semantic Segmentation</div>
+          <div class="pub-authors">Z. Faska, L. Khrissi, K. Haddouch, N. El Akkad</div>
+          <div class="pub-venue">ICCSC 2024 — Int. Conference on Circuit, Systems and Communication, Fès</div>
+          <div class="pub-badges"><span class="pub-badge badge-conf">Conférence</span><span class="pub-badge badge-scopus">IEEE</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="conf">
+        <div class="pub-num">[P3]</div>
+        <div>
+          <div class="pub-title">Evaluating Image Segmentation Algorithms: Mean Shift, K-means, and Multi-Otsu on BSDS500</div>
+          <div class="pub-authors">O.E. Haouari, L. Khrissi, N.E. Akkad, M. Hana</div>
+          <div class="pub-venue">ICCSC 2024 — Int. Conference on Circuit, Systems and Communication, Fès</div>
+          <div class="pub-badges"><span class="pub-badge badge-conf">Conférence</span><span class="pub-badge badge-scopus">IEEE</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="conf">
+        <div class="pub-num">[P2]</div>
+        <div>
+          <div class="pub-title">Simple and Efficient Clustering Approach Based on Cuckoo Search Algorithm</div>
+          <div class="pub-authors">L. Khrissi, N. El Akkad, H. Satori, K. Satori</div>
+          <div class="pub-venue">ICDS 2020 — 4th Int. Conf. Intelligent Computing & Data Science, IEEE</div>
+          <div class="pub-badges"><span class="pub-badge badge-conf">Conférence</span><span class="pub-badge badge-scopus">IEEE</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-in" data-type="conf">
+        <div class="pub-num">[P1]</div>
+        <div>
+          <div class="pub-title">Color image segmentation based on hybridization between Canny and K-means</div>
+          <div class="pub-authors">L. Khrissi, N. El Akkad, H. Satori, K. Satori</div>
+          <div class="pub-venue">CMT 2019 — 7th Mediterranean Congress of Telecommunications, IEEE</div>
+          <div class="pub-badges"><span class="pub-badge badge-conf">Conférence</span><span class="pub-badge badge-scopus">IEEE</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RECHERCHE -->
+<section id="recherche">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow" style="color: var(--gold);">Activité Scientifique</div>
+      <h2 class="section-title">Axes de Recherche</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="research-grid">
+      <div class="research-card fade-in">
+        <div class="research-icon">🖼</div>
+        <h3>Segmentation d'Image</h3>
+        <p>Amélioration des algorithmes de segmentation d'image basés sur l'apprentissage automatique supervisé et non supervisé (K-means, Fuzzy C-means, Random Forest, CNN).</p>
+      </div>
+      <div class="research-card fade-in">
+        <div class="research-icon">⚙️</div>
+        <h3>Optimisation par Métaheuristiques</h3>
+        <p>Application des algorithmes métaheuristiques (Sine Cosine, Cuckoo Search, Archimedes, ABC, Sinh-Cosh) pour l'optimisation des méthodes d'apprentissage automatique.</p>
+      </div>
+      <div class="research-card fade-in">
+        <div class="research-icon">📊</div>
+        <h3>Classification & Feature Selection</h3>
+        <p>Amélioration de la précision de classification des données via des approches supervisées et des techniques de sélection de caractéristiques.</p>
+      </div>
+      <div class="research-card fade-in">
+        <div class="research-icon">🔢</div>
+        <h3>Réduction de Dimensionnalité</h3>
+        <p>Développement de techniques de réduction de la dimensionnalité pour le traitement de données massives et le Big Data Mining.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <div class="section-eyebrow" style="color: var(--gold); margin-bottom: 1rem;">Profils de Recherche en Ligne</div>
+      <div class="profiles-grid">
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=57215318638" class="profile-link" target="_blank">
+          <span>🔬</span>
+          <div><strong>Scopus</strong><span>Profil indexé</span></div>
+        </a>
+        <a href="https://www.webofscience.com/wos/author/record/2498508" class="profile-link" target="_blank">
+          <span>📚</span>
+          <div><strong>Web of Science</strong><span>Record 2498508</span></div>
+        </a>
+        <a href="https://scholar.google.com/citations?user=3vzEqXkAAAAJ&hl" class="profile-link" target="_blank">
+          <span>🎓</span>
+          <div><strong>Google Scholar</strong><span>Citations</span></div>
+        </a>
+        <a href="https://dblp.org/pid/316/2693.html" class="profile-link" target="_blank">
+          <span>💻</span>
+          <div><strong>DBLP</strong><span>pid/316/2693</span></div>
+        </a>
+        <a href="https://www.researchgate.net/profile/Khrissi-Lahbib" class="profile-link" target="_blank">
+          <span>🔗</span>
+          <div><strong>ResearchGate</strong><span>Khrissi-Lahbib</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFERENCES -->
+<section id="conferences">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Communications Orales</div>
+      <h2 class="section-title">Conférences Internationales</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="conf-timeline">
+      <div class="conf-item fade-in">
+        <div><span class="conf-year-badge">2025</span></div>
+        <div>
+          <div class="conf-title">Coherent approach-based SAM + Watershed for mitochondria segmentation</div>
+          <div class="conf-event">IEEE Access — Publication 2025</div>
+          <div class="conf-location">📍 International</div>
+        </div>
+      </div>
+      <div class="conf-item fade-in">
+        <div><span class="conf-year-badge">2024</span></div>
+        <div>
+          <div class="conf-title">Image Clustering with Artificial Bee Colony & Enhanced K-means</div>
+          <div class="conf-event">ESAI 2024 — 3rd Int. Conference on Embedded Systems and AI</div>
+          <div class="conf-location">📍 Fès, Maroc</div>
+        </div>
+      </div>
+      <div class="conf-item fade-in">
+        <div><span class="conf-year-badge">2024</span></div>
+        <div>
+          <div class="conf-title">Seg_UResNet: Deep Hybrid CNN for Semantic Segmentation of Road Scenes</div>
+          <div class="conf-event">ICCSC 2024 — Int. Conference on Circuit, Systems and Communication</div>
+          <div class="conf-location">📍 Fès, Maroc</div>
+        </div>
+      </div>
+      <div class="conf-item fade-in">
+        <div><span class="conf-year-badge">2024</span></div>
+        <div>
+          <div class="conf-title">Evaluating Image Segmentation: Mean Shift, K-means & Multi-Otsu on BSDS500</div>
+          <div class="conf-event">ICCSC 2024 — Int. Conference on Circuit, Systems and Communication</div>
+          <div class="conf-location">📍 Fès, Maroc</div>
+        </div>
+      </div>
+      <div class="conf-item fade-in">
+        <div><span class="conf-year-badge">2020</span></div>
+        <div>
+          <div class="conf-title">Simple and Efficient Clustering Approach Based on Cuckoo Search Algorithm</div>
+          <div class="conf-event">ICDS 2020 — 4th Int. Conf. Intelligent Computing and Data Science, IEEE</div>
+          <div class="conf-location">📍 International</div>
+        </div>
+      </div>
+      <div class="conf-item fade-in">
+        <div><span class="conf-year-badge">2019</span></div>
+        <div>
+          <div class="conf-title">Color Image Segmentation Based on Hybridization Between Canny and K-means</div>
+          <div class="conf-event">CMT 2019 — 7th Mediterranean Congress of Telecommunications, IEEE</div>
+          <div class="conf-location">📍 Méditerranée</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Expertise Technique</div>
+      <h2 class="section-title">Domaines de Compétences</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group fade-in">
+        <h3>Programmation</h3>
+        <div class="skill-item">Python (Structuré & OOP)</div>
+        <div class="skill-item">C / C++ / Java</div>
+        <div class="skill-item">Pascal / Assembleur</div>
+        <div class="skill-item">HTML · CSS · JavaScript</div>
+        <div class="skill-item">PHP & MySQL</div>
+      </div>
+      <div class="skill-group fade-in">
+        <h3>Réseaux & Systèmes</h3>
+        <div class="skill-item">Windows & Linux Administration</div>
+        <div class="skill-item">LAN · MAN · WAN · TCP/IP</div>
+        <div class="skill-item">Routing · Switching · NAT</div>
+        <div class="skill-item">Firewall · VPN · IPS/IDS</div>
+        <div class="skill-item">IoT (Internet des Objets)</div>
+      </div>
+      <div class="skill-group fade-in">
+        <h3>IA & Données</h3>
+        <div class="skill-item">Machine Learning / Deep Learning</div>
+        <div class="skill-item">Segmentation & Classification</div>
+        <div class="skill-item">Big Data & Data Mining</div>
+        <div class="skill-item">SGBDR : MySQL · Access</div>
+        <div class="skill-item">NoSQL : MongoDB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Lahbib KHRISSI</div>
+  <p>Docteur en Informatique · Maître de Conférences · USMBA Fès</p>
+  <p style="margin-top: 8px;">lahbib.khrissi@usmba.ac.ma · (+212) 661 892 426</p>
+</footer>
+
+<script>
+// Nav active on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Fade-in on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Teaching tabs
+function showPanel(id, btn) {
+  document.querySelectorAll('.teach-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.teach-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Publications filter
+function filterPubs(type, btn) {
+  document.querySelectorAll('.pub-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pub-item').forEach(item => {
+    item.style.display = (type === 'all' || item.dataset.type === type) ? 'grid' : 'none';
+  });
+}
+</script>
+</body>
+</html>
